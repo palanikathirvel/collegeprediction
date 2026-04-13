@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TNEA College Predictor | AI-Powered Admission Guide</title>
+  <meta name="description" content="Predict your best-fit engineering colleges in Tamil Nadu using AI and Random Forest. Enter your cutoff, community, department and location to get personalized college recommendations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ========== HERO HEADER ========== -->
+<header class="hero">
+  <div class="hero-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+  <nav class="navbar">
+    <div class="nav-brand">
+      <div class="brand-icon">🎓</div>
+      <span class="brand-name">TNEA<span class="brand-accent">Predict</span></span>
+    </div>
+    <div class="nav-badge">
+      <span class="badge-dot"></span>
+      <span>Developed by ML TEAM</span>
+    </div>
+  </nav>
+
+  <div class="hero-content">
+    <div class="hero-chip">
+      <span class="chip-icon">✨</span>
+      Tamil Nadu Engineering Admission 2024
+    </div>
+    <h1 class="hero-title">
+      Find Your<br />
+      <span class="gradient-text">Dream College</span><br />
+      With AI Precision
+    </h1>
+    <p class="hero-subtitle">
+      Enter your cutoff mark, community &amp; preferred department.<br />
+      Our Random Forest model instantly ranks the best colleges for you.
+    </p>
+
+    <div class="hero-stats" id="heroStats">
+      <div class="stat-card">
+        <div class="stat-num" id="statColleges">300+</div>
+        <div class="stat-label">Colleges</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-card">
+        <div class="stat-num" id="statDistricts">38</div>
+        <div class="stat-label">Districts</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-card">
+        <div class="stat-num" id="statPlacement">~75%</div>
+        <div class="stat-label">Avg Placement</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ========== PREDICTION FORM ========== -->
+<main class="main">
+  <section class="form-section">
+    <div class="container">
+      <div class="form-card glass">
+        <div class="form-header">
+          <h2 class="form-title">📊 Enter Your Details</h2>
+          <p class="form-subtitle">All fields are required for accurate predictions</p>
+        </div>
+
+        <form id="predictForm" class="predict-form">
+          <div class="form-grid">
+
+            <!-- Cutoff Mark -->
+            <div class="field-group" id="field-cutoff">
+              <label class="field-label" for="cutoff">
+                <span class="label-icon">📈</span>
+                Cutoff Mark
+              </label>
+              <div class="input-wrapper">
+                <input
+                  type="number"
+                  id="cutoff"
+                  name="cutoff"
+                  class="field-input"
+                  placeholder="e.g. 185.50"
+                  min="0" max="200" step="0.01"
+                  required
+                />
+                <span class="input-unit">/ 200</span>
+              </div>
+              <div class="field-hint">Enter your actual cutoff (Maths + Physics + Chemistry/2)</div>
+              <div class="cutoff-slider-wrap">
+                <input type="range" id="cutoffSlider" min="0" max="200" step="0.5" value="170" class="cutoff-slider" />
+                <div class="slider-labels"><span>0</span><span>100</span><span>200</span></div>
+              </div>
+            </div>
+
+            <!-- Community -->
+            <div class="field-group" id="field-community">
+              <label class="field-label" for="community">
+                <span class="label-icon">🏷️</span>
+                Community
+              </label>
+              <div class="select-wrapper">
+                <select id="community" name="community" class="field-select" required>
+                  <option value="">— Select Community —</option>
+                  <option value="OC">OC – Open Category</option>
+                  <option value="BC">BC – Backward Class</option>
+                  <option value="MBC">MBC – Most Backward Class</option>
+                  <option value="SC">SC – Scheduled Caste</option>
+                  <option value="ST">ST – Scheduled Tribe</option>
+                </select>
+                <span class="select-arrow">▾</span>
+              </div>
+            </div>
+
+            <!-- Department -->
+            <div class="field-group" id="field-department">
+              <label class="field-label" for="department">
+                <span class="label-icon">🔬</span>
+                Preferred Department
+              </label>
+              <div class="dept-grid" id="deptGrid">
+                <button type="button" class="dept-btn" data-dept="CSE">💻 CSE</button>
+                <button type="button" class="dept-btn" data-dept="IT">🖥️ IT</button>
+                <button type="button" class="dept-btn" data-dept="ECE">📡 ECE</button>
+                <button type="button" class="dept-btn" data-dept="EEE">⚡ EEE</button>
+                <button type="button" class="dept-btn" data-dept="MECH">⚙️ MECH</button>
+                <button type="button" class="dept-btn" data-dept="CIVIL">🏗️ CIVIL</button>
+                <button type="button" class="dept-btn" data-dept="AI&DS">🤖 AI&DS</button>
+              </div>
+              <input type="hidden" id="department" name="department" required />
+            </div>
+
+            <!-- Location -->
+            <div class="field-group" id="field-location">
+              <label class="field-label" for="location">
+                <span class="label-icon">📍</span>
+                Preferred District
+              </label>
+              <div class="select-wrapper">
+                <select id="location" name="location" class="field-select">
+                  <option value="">🌍 Any District (All Tamil Nadu)</option>
+                </select>
+                <span class="select-arrow">▾</span>
+              </div>
+              <div class="field-hint">Leave as "Any" to search across all districts</div>
+            </div>
+
+          </div><!-- /form-grid -->
+
+          <!-- Result count -->
+          <div class="result-count-row">
+            <label class="field-label small">Show top results:</label>
+            <div class="count-pills">
+              <button type="button" class="count-pill active" data-n="10">Top 10</button>
+              <button type="button" class="count-pill" data-n="20">Top 20</button>
+              <button type="button" class="count-pill" data-n="30">Top 30</button>
+              <button type="button" class="count-pill" data-n="50">Top 50</button>
+            </div>
+          </div>
+
+          <button type="submit" class="predict-btn" id="predictBtn">
+            <span class="btn-text">🔍 Predict Colleges</span>
+            <span class="btn-loader hidden">
+              <span class="spinner"></span>
+              Analyzing with AI...
+            </span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== RESULTS SECTION ========== -->
+  <section class="results-section hidden" id="resultsSection">
+    <div class="container">
+
+      <!-- Summary banner -->
+      <div class="results-banner" id="resultsBanner">
+        <div class="banner-left">
+          <div class="banner-icon">🎯</div>
+          <div>
+            <div class="banner-title" id="bannerTitle">Found 12 matching colleges</div>
+            <div class="banner-sub" id="bannerSub">Cutoff: 185 · Community: OC · Department: CSE</div>
+          </div>
+        </div>
+        <button class="reset-btn" id="resetBtn">↩ New Search</button>
+      </div>
+
+      <!-- Filter / Sort bar -->
+      <div class="filter-bar">
+        <div class="filter-chips" id="filterChips">
+          <button class="filter-chip active" data-filter="all">All</button>
+          <button class="filter-chip" data-filter="Government">Govt</button>
+          <button class="filter-chip" data-filter="Government Aided">Govt Aided</button>
+          <button class="filter-chip" data-filter="Autonomous">Autonomous</button>
+          <button class="filter-chip" data-filter="Private">Private</button>
+        </div>
+        <div class="sort-row">
+          <label class="sort-label">Sort:</label>
+          <select id="sortSelect" class="sort-select">
+            <option value="score">AI Score</option>
+            <option value="cutoff">Cutoff Required</option>
+            <option value="placement">Placement %</option>
+            <option value="package">Avg Package</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Cards grid -->
+      <div class="cards-grid" id="cardsGrid"></div>
+
+      <!-- Empty state -->
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-icon">😕</div>
+        <h3>No colleges found</h3>
+        <p>Try increasing your cutoff range, selecting a different district, or choosing a different department.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HOW IT WORKS ========== -->
+  <section class="how-section">
+    <div class="container">
+      <h2 class="section-title">How It Works</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-icon">📝</div>
+          <h3>Enter Details</h3>
+          <p>Provide your cutoff mark, community category, preferred department, and district.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-icon">🌲</div>
+          <h3>Random Forest</h3>
+          <p>Our 200-tree Random Forest model trained on 300+ colleges evaluates your eligibility instantly.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-icon">📊</div>
+          <h3>Ranked Results</h3>
+          <p>Colleges are ranked by AI score combining cutoff buffer, placement rate, and prediction confidence.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ========== COLLEGE DETAIL MODAL ========== -->
+<div class="modal-overlay hidden" id="modalOverlay">
+  <div class="modal-box glass" id="modalBox">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- ========== TOAST ========== -->
+<div class="toast hidden" id="toast"></div>
+
+<footer class="footer">
+  <p>TNEA College Predictor · Powered by Random Forest AI · Data: 2024 TNEA Dataset</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
